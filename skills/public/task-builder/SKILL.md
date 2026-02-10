@@ -1,28 +1,37 @@
 ---
 name: task-builder
-description: Create or update ChannelBaseTask-based Task classes for cubeapp channels. Use when the user asks to build a TXNCODE_STEP Task (e.g., "建立 MFXHM001_010 Task"), define @TaskController routing, implement validate/handle, or produce matching RQ/RS objects following the task development guide.
+description: Create empty Java scaffolding for a TXNCODE_STEP Task and matching Request/Response classes. Use when the user asks to generate a new Task skeleton only (for example, "建立 MFXHM001_010 Task"), choose where files should be created, and avoid adding business logic.
 ---
 
 # Task Builder
 
-## Overview
+## Goal
 
-Follow the cubeapp Task development guide to generate consistent Task classes that only orchestrate data for the frontend while delegating business logic to services/ports.
+Generate three empty classes with placeholders replaced:
+
+- `{{TXNCODE}}_{{STEP}}.java` (Task)
+- `{{TXNCODE}}_{{STEP}}_Rq.java` (Request)
+- `{{TXNCODE}}_{{STEP}}_Rs.java` (Response)
+
+## Inputs
+
+- `TXNCODE` (e.g. `MFXHM001`)
+- `STEP` (e.g. `010`)
+- package path
+- output directory path for new files
+- task description for `@TaskController`
 
 ## Workflow
 
-1. Read `references/task-dev-guide.md` for mandatory rules, checklist, and examples.
-2. Confirm TXNCODE, STEP, channel, domain, and package path; derive file name and @TaskController path/tag.
-3. Start from `assets/task-template.java` and replace placeholders with the concrete TXNCODE/STEP types.
-4. Implement `validate()` with pure checks only; use `errorFieldMap` or throw `ActionException`.
-5. Implement `handle()` to call services/ports, aggregate/format minimal RS fields, and early-return on short-circuit states.
-6. Ensure BigDecimal raw values and display strings are both present where amounts are returned.
-7. Apply checklist and include suggested test scenarios if asked.
-
-## References
-
-- `references/task-dev-guide.md` contains the full rules, naming/package conventions, and detailed examples.
+1. Confirm `TXNCODE`, `STEP`, package path, and output directory path; ask for missing values before generating files.
+2. Replace placeholders in `assets/task-template.java`.
+3. Replace placeholders in `assets/task-rq-template.java`.
+4. Replace placeholders in `assets/task-rs-template.java`.
+5. Write all generated files to the confirmed output directory path.
+6. Output only empty scaffolding; do not add service calls, validation rules, business logic, or mapping logic unless explicitly requested.
 
 ## Assets
 
-- `assets/task-template.java` provides the Task class skeleton with placeholders.
+- `assets/task-template.java`
+- `assets/task-rq-template.java`
+- `assets/task-rs-template.java`
